@@ -6,6 +6,5 @@ This is a Quarto website.
 
 To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
 
-```{r}
-1 + 1
-```
+
+1. [Module 1: whole title](Assignments/Module 1/index.qmd)
