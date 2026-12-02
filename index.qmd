@@ -1,12 +1,26 @@
 ---
-title: "new_test"
+title: "Course Work"
 ---
 
 Module Assignments
 
 
-1. [Module 1: whole title](Assignments/Module 1/index.qmd)
-2. [Module 2: whole title](Assignments/Module 2/index.qmd)
-3. [Module 3: whole title](Assignments/Module 3/index.qmd)
-4. [Module 4: whole title](Assignments/Module 1/index.qmd)
-5. [Module 5: whole title](Assignments/Module 1/index.qmd)
+1. [Module 1: Allele Frequencies](Assignments/Module 1/index.qmd)
+2. [Module 2: Allele & Genotype Frequencies](Assignments/Module 2/index.qmd)
+3. [Module 3: Genotype frequency Deviations & Statistical Analysis](Assignments/Module 3/index.qmd)
+4. [Module 4A: Simulated FIS & FST](Assignments/Module 4/index.qmd)
+5. [Module 4B: Red Spruce Data Analysis](Assignments/Module 4/index.qmd)
+6. [Module 5: Working with Genome Scale Data](Assignments/Module 5/index.qmd)
+
+
+R Assignments
+
+
+1.[Reproducibility](Assignments/Labs/Lab 1/index.qmd)
+
+2.[Reproducibility](Assignments/Labs/Lab 2/index.qmd)
+
+3.[Reproducibility](Assignments/Labs/Lab 3/index.qmd)
+
+
+

@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -115,8 +150,21 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#goals" id="toc-goals" class="nav-link active" data-scroll-target="#goals"><u>Goals</u></a>
+  <ul class="collapse">
+  <li><a href="#population-1" id="toc-population-1" class="nav-link" data-scroll-target="#population-1">Population 1</a></li>
+  <li><a href="#population-2" id="toc-population-2" class="nav-link" data-scroll-target="#population-2">Population 2</a></li>
+  <li><a href="#genotype-frequencies" id="toc-genotype-frequencies" class="nav-link" data-scroll-target="#genotype-frequencies">Genotype Frequencies</a></li>
+  <li><a href="#binding-populations" id="toc-binding-populations" class="nav-link" data-scroll-target="#binding-populations">Binding Populations</a></li>
+  <li><a href="#observations" id="toc-observations" class="nav-link" data-scroll-target="#observations"><u>Observations</u></a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -140,8 +188,260 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="goals" class="level2">
+<h2 class="anchored" data-anchor-id="goals"><u>Goals</u></h2>
+<p>Generate sample populations and find allele and genotype frequencies. Interpret results.</p>
+<section id="population-1" class="level3">
+<h3 class="anchored" data-anchor-id="population-1">Population 1</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>n_indv <span class="ot">=</span> <span class="dv">30</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>n_loci <span class="ot">=</span> <span class="dv">10</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>geno <span class="ot">=</span> <span class="fu">matrix</span>(<span class="fu">sample</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">2</span>, n_indv <span class="sc">*</span> n_loci, <span class="at">replace =</span> <span class="cn">TRUE</span>, <span class="at">prob =</span> <span class="fu">c</span>(<span class="fl">0.4</span>, <span class="fl">0.4</span>,<span class="fl">0.2</span>)), <span class="at">nrow =</span> n_indv, <span class="at">ncol =</span> n_loci)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(geno) <span class="ot">=</span> <span class="fu">paste0</span>(<span class="st">"ind"</span>, <span class="dv">1</span><span class="sc">:</span>n_indv)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(geno) <span class="ot">=</span> <span class="fu">paste0</span>(<span class="st">"locus"</span>, <span class="dv">1</span><span class="sc">:</span>n_loci)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>geno[<span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      locus1 locus2 locus3 locus4 locus5 locus6 locus7 locus8 locus9 locus10
+ind1       1      2      0      1      0      2      2      0      0       2
+ind2       0      2      1      0      1      0      1      1      0       1
+ind3       0      0      1      1      1      1      0      1      1       1
+ind4       2      0      1      0      1      1      1      0      0       1
+ind5       2      1      2      1      1      1      0      1      1       0
+ind6       1      0      0      1      2      1      0      0      0       0
+ind7       0      0      2      0      1      0      1      1      1       2
+ind8       2      1      2      1      1      1      0      0      2       0
+ind9       0      1      0      0      1      0      2      2      2       1
+ind10      0      1      0      0      0      1      2      2      0       0
+ind11      2      1      0      0      0      0      1      1      1       0
+ind12      0      0      0      1      2      1      1      2      1       1
+ind13      0      0      0      0      0      0      2      0      0       1
+ind14      0      1      1      2      0      1      0      0      1       1
+ind15      1      1      0      0      0      1      2      1      0       1
+ind16      2      1      1      2      0      0      0      1      0       1
+ind17      1      1      1      2      2      0      0      0      1       1
+ind18      1      0      0      0      0      1      0      0      0       1
+ind19      1      1      1      0      2      0      1      0      0       1
+ind20      2      2      1      1      0      1      0      2      2       0
+ind21      2      1      1      2      1      0      1      0      2       1
+ind22      0      0      0      1      0      1      2      0      2       1
+ind23      0      0      0      1      1      2      0      0      0       1
+ind24      2      1      0      2      1      0      0      1      2       2
+ind25      0      0      1      0      2      0      0      1      0       0
+ind26      0      1      0      1      1      0      2      1      0       2
+ind27      0      1      2      0      1      1      1      1      1       2
+ind28      0      0      2      2      1      0      1      2      1       1
+ind29      1      2      2      0      1      2      1      1      1       1
+ind30      1      1      1      0      0      0      1      2      0       0</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>alt_freq <span class="ot">=</span> <span class="fu">colMeans</span>(geno) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>ref_freq <span class="ot">=</span> <span class="dv">1</span> <span class="sc">-</span> alt_freq</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">locus =</span> <span class="fu">names</span>(alt_freq), <span class="at">alt_freq =</span> <span class="fu">round</span>(alt_freq, <span class="dv">3</span>), <span class="at">ref_freq =</span> <span class="fu">round</span>(ref_freq, <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>          locus alt_freq ref_freq
+locus1   locus1    0.400    0.600
+locus2   locus2    0.383    0.617
+locus3   locus3    0.383    0.617
+locus4   locus4    0.367    0.633
+locus5   locus5    0.400    0.600
+locus6   locus6    0.317    0.683
+locus7   locus7    0.417    0.583
+locus8   locus8    0.400    0.600
+locus9   locus9    0.367    0.633
+locus10 locus10    0.450    0.550</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>p_1 <span class="ot">=</span> <span class="fl">0.80</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>q_1 <span class="ot">=</span> <span class="dv">1</span> <span class="sc">-</span> p_1</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>Pop_1 <span class="ot">=</span> <span class="fu">data.frame</span>(<span class="at">population =</span> <span class="st">"Pop_1"</span>, <span class="at">genotype =</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"AA"</span>, <span class="st">"Aa"</span>, <span class="st">"aa"</span>), <span class="at">size =</span> <span class="dv">30</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>, <span class="at">prob =</span> <span class="fu">c</span>(p_1<span class="sc">^</span><span class="dv">2</span>, <span class="dv">2</span> <span class="sc">*</span> p_1 <span class="sc">*</span> q_1, q_1<span class="sc">^</span><span class="dv">2</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>slices <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">63.3</span>, <span class="fl">33.3</span>, <span class="fl">3.3</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>lbls <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"AA"</span>, <span class="st">"Aa"</span>, <span class="st">"aa"</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>pct <span class="ot">&lt;-</span> <span class="fu">round</span>(slices<span class="sc">/</span><span class="fu">sum</span>(slices)<span class="sc">*</span><span class="dv">100</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>lbls <span class="ot">&lt;-</span> <span class="fu">paste</span>(lbls, pct)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>lbls <span class="ot">&lt;-</span> <span class="fu">paste</span>(lbls, <span class="st">"%"</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">pie</span>(slices, <span class="at">labels =</span> lbls, <span class="at">col =</span> <span class="fu">rainbow</span>(<span class="fu">length</span>(lbls)), <span class="at">main =</span> <span class="st">"Population 1 Genotype Frequency"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="population-2" class="level3">
+<h3 class="anchored" data-anchor-id="population-2">Population 2</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>n_indvB <span class="ot">=</span> <span class="dv">30</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>n_loci <span class="ot">=</span> <span class="dv">10</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>geno <span class="ot">=</span> <span class="fu">matrix</span>(<span class="fu">sample</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">2</span>, n_indvB  <span class="sc">*</span> n_loci, <span class="at">replace =</span> <span class="cn">TRUE</span>, <span class="at">prob =</span> <span class="fu">c</span>(<span class="fl">0.4</span>, <span class="fl">0.4</span>,<span class="fl">0.2</span>)), <span class="at">nrow =</span> n_indvB, <span class="at">ncol =</span> n_loci)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(geno) <span class="ot">=</span> <span class="fu">paste0</span>(<span class="st">"ind"</span>, <span class="dv">1</span><span class="sc">:</span>n_indvB)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(geno) <span class="ot">=</span> <span class="fu">paste0</span>(<span class="st">"locus"</span>, <span class="dv">1</span><span class="sc">:</span>n_loci)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>geno[<span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      locus1 locus2 locus3 locus4 locus5 locus6 locus7 locus8 locus9 locus10
+ind1       1      2      0      1      0      2      2      0      0       2
+ind2       0      2      1      0      1      0      1      1      0       1
+ind3       0      0      1      1      1      1      0      1      1       1
+ind4       2      0      1      0      1      1      1      0      0       1
+ind5       2      1      2      1      1      1      0      1      1       0
+ind6       1      0      0      1      2      1      0      0      0       0
+ind7       0      0      2      0      1      0      1      1      1       2
+ind8       2      1      2      1      1      1      0      0      2       0
+ind9       0      1      0      0      1      0      2      2      2       1
+ind10      0      1      0      0      0      1      2      2      0       0
+ind11      2      1      0      0      0      0      1      1      1       0
+ind12      0      0      0      1      2      1      1      2      1       1
+ind13      0      0      0      0      0      0      2      0      0       1
+ind14      0      1      1      2      0      1      0      0      1       1
+ind15      1      1      0      0      0      1      2      1      0       1
+ind16      2      1      1      2      0      0      0      1      0       1
+ind17      1      1      1      2      2      0      0      0      1       1
+ind18      1      0      0      0      0      1      0      0      0       1
+ind19      1      1      1      0      2      0      1      0      0       1
+ind20      2      2      1      1      0      1      0      2      2       0
+ind21      2      1      1      2      1      0      1      0      2       1
+ind22      0      0      0      1      0      1      2      0      2       1
+ind23      0      0      0      1      1      2      0      0      0       1
+ind24      2      1      0      2      1      0      0      1      2       2
+ind25      0      0      1      0      2      0      0      1      0       0
+ind26      0      1      0      1      1      0      2      1      0       2
+ind27      0      1      2      0      1      1      1      1      1       2
+ind28      0      0      2      2      1      0      1      2      1       1
+ind29      1      2      2      0      1      2      1      1      1       1
+ind30      1      1      1      0      0      0      1      2      0       0</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(geno)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     locus1 locus2 locus3 locus4 locus5 locus6 locus7 locus8 locus9 locus10
+ind1      1      2      0      1      0      2      2      0      0       2
+ind2      0      2      1      0      1      0      1      1      0       1
+ind3      0      0      1      1      1      1      0      1      1       1
+ind4      2      0      1      0      1      1      1      0      0       1
+ind5      2      1      2      1      1      1      0      1      1       0
+ind6      1      0      0      1      2      1      0      0      0       0</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>alt_freq <span class="ot">=</span> <span class="fu">colMeans</span>(geno) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>ref_freq <span class="ot">=</span> <span class="dv">1</span> <span class="sc">-</span> alt_freq</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Create Pop 2 df</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Pop_2 &lt;-data.frame(locus = names(alt_freq), alt_freq = round(alt_freq, 3), ref_freq = round(ref_freq, 3))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>p_1 <span class="ot">=</span> <span class="fl">0.60</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>q_1 <span class="ot">=</span> <span class="dv">1</span> <span class="sc">-</span> p_1</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>Pop_2 <span class="ot">=</span> <span class="fu">data.frame</span>(<span class="at">population =</span> <span class="st">"Pop_2"</span>, <span class="at">genotype =</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"AA"</span>, <span class="st">"Aa"</span>, <span class="st">"aa"</span>), <span class="at">size =</span> <span class="dv">30</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>, <span class="at">prob =</span> <span class="fu">c</span>(p_1<span class="sc">^</span><span class="dv">2</span>, <span class="dv">2</span> <span class="sc">*</span> p_1 <span class="sc">*</span> q_1, q_1<span class="sc">^</span><span class="dv">2</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>slices <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">53.3</span>, <span class="fl">33.3</span>, <span class="fl">13.3</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>lbls <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"AA"</span>, <span class="st">"Aa"</span>, <span class="st">"aa"</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>pct <span class="ot">&lt;-</span> <span class="fu">round</span>(slices<span class="sc">/</span><span class="fu">sum</span>(slices)<span class="sc">*</span><span class="dv">100</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>lbls <span class="ot">&lt;-</span> <span class="fu">paste</span>(lbls, pct)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>lbls <span class="ot">&lt;-</span> <span class="fu">paste</span>(lbls, <span class="st">"%"</span>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="fu">pie</span>(slices, <span class="at">labels =</span> lbls, <span class="at">col =</span> <span class="fu">rainbow</span>(<span class="fu">length</span>(lbls)), <span class="at">main =</span> <span class="st">"Population 2 Genotype Frequency"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="genotype-frequencies" class="level3">
+<h3 class="anchored" data-anchor-id="genotype-frequencies">Genotype Frequencies</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Calculating geno freq's</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>geno_count_pop1 <span class="ot">=</span> <span class="fu">table</span>(Pop_1<span class="sc">$</span>genotype)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>geno_count_pop2 <span class="ot">=</span> <span class="fu">table</span>(Pop_2<span class="sc">$</span>genotype)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>geno_count_pop1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+aa Aa AA 
+ 1 10 19 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>geno_count_pop2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+aa Aa AA 
+ 4 16 10 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Converting geno counts to frequencies</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>geno_prop_Pop1 <span class="ot">=</span> <span class="fu">prop.table</span>(<span class="fu">table</span>(Pop_1<span class="sc">$</span>genotype))</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>geno_prop_Pop2 <span class="ot">=</span> <span class="fu">prop.table</span>(<span class="fu">table</span>(Pop_2<span class="sc">$</span>genotype))</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>geno_prop_Pop1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+        aa         Aa         AA 
+0.03333333 0.33333333 0.63333333 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>geno_prop_Pop2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+       aa        Aa        AA 
+0.1333333 0.5333333 0.3333333 </code></pre>
+</div>
+</div>
+</section>
+<section id="binding-populations" class="level3">
+<h3 class="anchored" data-anchor-id="binding-populations">Binding Populations</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># get the structure of the populations</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(Pop_1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   30 obs. of  2 variables:
+ $ population: chr  "Pop_1" "Pop_1" "Pop_1" "Pop_1" ...
+ $ genotype  : chr  "Aa" "AA" "Aa" "Aa" ...</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># dim</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(Pop_1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 30  2</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(Pop_2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 30  2</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(Pop_2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  population genotype
+1      Pop_2       AA
+2      Pop_2       Aa
+3      Pop_2       AA
+4      Pop_2       AA
+5      Pop_2       AA
+6      Pop_2       AA</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># pooling the populations with rbind()</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>pooled <span class="ot">&lt;-</span> <span class="fu">rbind</span>(Pop_1, Pop_2)</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(pooled)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 60  2</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># cbind</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>test_pop <span class="ot">&lt;-</span> <span class="fu">cbind</span>(Pop_1,  Pop_2, pooled)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="observations" class="level3">
+<h3 class="anchored" data-anchor-id="observations"><u>Observations</u></h3>
+<p>Each of the populations experiences different allele frequencies due to the parameters set. Due to these set parameters, population 1 has the same degree of heterozygosity as population 2, despite population 1 having higher frequency of the p allele (A). To account for the change in frequencies, population 2 has a higher degree of homozygosity of the alternative allele.</p>
+<p>Although these are artificially sampled, utilizing set seed and having randomized generative results results in data that is free from sampling biases that can occur in the field. This allows for purely interpreting results in a way to assume nothing that is generated will point towards an inbreeding, non-randomly-mating-system, which aligns with HW theory. 30 individuals per population seems like an adequate number to generate enough data to observe any patterns and model the variables set.</p>
+<p>With pooling the data, I am able to see all of the populations at once. cbind will combine the columns so that the data in each column can be presented in a consistent way, while rbind does the same thing with rows in a table. The way that c(bind) is currently working is a bit abnormal though, since it is repeating a data set within the pooled table. This could be problematic in future iterations and lead to misinterpreting results. Anoob mentioned that this may be a new way that r-studio presents data but we will need to trouble-shoot to avoid this in future scenarios.</p>
 
 
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

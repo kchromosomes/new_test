@@ -1,12 +1,6 @@
 ---
-title: "index"
+title: "Module 3"
 format: html
----
-
----
-title: "Module 3: Draft"
-format: html
-editor: visual
 ---
 
 # All Code Chunks
@@ -773,7 +767,7 @@ legend("center", legend = c("Expected P1", "ObservedP1", "ExpectedP6", "Observed
 
 ### Boxplots
 
-Showing delineation...
+Showing deviation...
 
 ```{r}
 par(mfrow = c(1,3))
