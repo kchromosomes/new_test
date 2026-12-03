@@ -16,11 +16,11 @@ Module Assignments
 R Assignments
 
 
-1.[Reproducibility](Assignments/Labs/Lab 1/index.qmd)
+1.[Intro to R](Assignments/Labs/Lab 1/index.qmd)
 
 2.[Reproducibility](Assignments/Labs/Lab 2/index.qmd)
 
-3.[Reproducibility](Assignments/Labs/Lab 3/index.qmd)
+3.[...](Assignments/Labs/Lab 3/index.qmd)
 
 
 

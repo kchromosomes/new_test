@@ -783,8 +783,86 @@ boxplot(fq_AFX)
 
 boop
 
-```{r}
-#stats...
+```{#AH}
+#Model building sux
+
+mtblp1af <- c( p_1^2, q_1^2, 2 * p_1 * q_1)
+mtblp1af
+sum(mtblp1af)
+mtblp6af <- c( p_6^2, q_6^2, 2 * p_6 * q_6)
+mtblp6af
+sum(mtblp6af)
+F_P1 <- c(0)
+F_P1
+
+F_p6
+
+EHTHMP1 <- c(0.12, 0.12, 0.48)
+EHTHMP1
+EHTHMP6 <- c((1 - EHZP6L7 / 2), (1 - EHZP6L7 / 2), EHZP6L7)
+EHTHMP6
+EHTHMP6 <- c((1 - EHZP6L7 / 2), (1 - EHZP6L7 / 2), EHZP6L7)
+EHM_P6 <- c(1 - EHZP6L7)
+EHM_P6
+ 
+EHTHMP6 <- c((EHM_P6/ 2), (EHM_P6/2), EHZP6L7)
+EHTHMP6
+
+EHM_P1 <- c(1 - EHZP1L7)
+EHTHMP6 <- c((EHM_P1/ 2), (EHM_P1/2), EHZP1L7)
+EHTHMP1 <- c((EHM_P1/ 2), (EHM_P1/2), EHZP1L7)
+EHTHMP6 <- c((EHM_P6/ 2), (EHM_P6/2), EHZP6L7)
+mtblfp1 <- c(0, 0 , 0)
+mdl1p1df <- data.frame(cbind(mtblp1af, mtblfp1,EHTHMP6))
+mdl1p1df
+
+dim(mdl1p1df)
+    
+mdl1 <- lm(data = mdl1p1df, EHTHMP1 ~ mtblp1af + mtblfp1 )
+mdl1
+summary(mdl1)
+
+##############################################################
+mtblp2af <- c( p_2^2, q_2^2, 2 * p_2 * q_2)
+mtblp2af
+sum(mtblp2af)
+mtblp7af <- c( p_7^2, q_7^2, 2 * p_7 * q_7)
+mtblp7af
+sum(mtblp7af)
+F_P7 <- c(0)
+F_P7
+
+
+EHTHMP2 <- c((1 - EHZP2L7 / 2), (1 - EHZP2L7 / 2), EHZP2L7)
+EHTHMP2
+EHTHMP7 <- c((1 - EHZP7L7 / 2), (1 - EHZP7L7 / 2), EHZP7L7)
+EHTHMP7
+EHM_P7 <- c(1 - EHZP6L7)
+EHM_P7
+
+EHTHMP7 <- c((EHM_P7/ 2), (EHM_P7/2), EHZP7L7)
+EHTHMP7
+
+EHM_P2 <- c(1 - EHZP2L7)
+EHTHMP2 <- c((EHM_P2/ 2), (EHM_P2/2), EHZP2L7)
+EHTHMP7 <- c((EHM_P7/ 2), (EHM_P7/2), EHZP7L7)
+mtblfp2 <- c(0, 0 , 0)
+mdlp2df <- data.frame(cbind(mtblp2af, mtblfp2,EHTHMP2))
+mdlp2df
+
+dim(mdlp2df)
+
+mdl2A <- lm(data = mdlp2df, EHTHMP2 ~ mtblp2af + mtblfp2 )
+mdl2A
+summary(mdl2)
+
+
+#mdlp7df <- data.frame(cbind(mtblp7af, mtblfp7,EHTHMP2))
+#mdlp7df
+#mdl2B <- lm(data = mdlp7df, EHTHMP7 ~ mtblp7af + mtblfp7 )
+#mdl2B
+#summary(mdl2)
+
 ```
 
 # Analysis
