@@ -1794,11 +1794,85 @@ Pop 8   4.556</code></pre>
 <section id="statistical-analysis" class="level3">
 <h3 class="anchored" data-anchor-id="statistical-analysis">Statistical Analysis</h3>
 <p>boop</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb198"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb198-1"><a href="#cb198-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Models per population. BASE ON HETEROZYGOSITY</span></span>
-<span id="cb198-2"><a href="#cb198-2" aria-hidden="true" tabindex="-1"></a><span class="co">#Population 1</span></span>
-<span id="cb198-3"><a href="#cb198-3" aria-hidden="true" tabindex="-1"></a><span class="co">#P1M &lt;- EPIL1 OR WHATEVER ~ 2PQ</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<pre class="{#AH}"><code>#Model building sux
+
+mtblp1af &lt;- c( p_1^2, q_1^2, 2 * p_1 * q_1)
+mtblp1af
+sum(mtblp1af)
+mtblp6af &lt;- c( p_6^2, q_6^2, 2 * p_6 * q_6)
+mtblp6af
+sum(mtblp6af)
+F_P1 &lt;- c(0)
+F_P1
+
+F_p6
+
+EHTHMP1 &lt;- c(0.12, 0.12, 0.48)
+EHTHMP1
+EHTHMP6 &lt;- c((1 - EHZP6L7 / 2), (1 - EHZP6L7 / 2), EHZP6L7)
+EHTHMP6
+EHTHMP6 &lt;- c((1 - EHZP6L7 / 2), (1 - EHZP6L7 / 2), EHZP6L7)
+EHM_P6 &lt;- c(1 - EHZP6L7)
+EHM_P6
+ 
+EHTHMP6 &lt;- c((EHM_P6/ 2), (EHM_P6/2), EHZP6L7)
+EHTHMP6
+
+EHM_P1 &lt;- c(1 - EHZP1L7)
+EHTHMP6 &lt;- c((EHM_P1/ 2), (EHM_P1/2), EHZP1L7)
+EHTHMP1 &lt;- c((EHM_P1/ 2), (EHM_P1/2), EHZP1L7)
+EHTHMP6 &lt;- c((EHM_P6/ 2), (EHM_P6/2), EHZP6L7)
+mtblfp1 &lt;- c(0, 0 , 0)
+mdl1p1df &lt;- data.frame(cbind(mtblp1af, mtblfp1,EHTHMP6))
+mdl1p1df
+
+dim(mdl1p1df)
+    
+mdl1 &lt;- lm(data = mdl1p1df, EHTHMP1 ~ mtblp1af + mtblfp1 )
+mdl1
+summary(mdl1)
+
+##############################################################
+mtblp2af &lt;- c( p_2^2, q_2^2, 2 * p_2 * q_2)
+mtblp2af
+sum(mtblp2af)
+mtblp7af &lt;- c( p_7^2, q_7^2, 2 * p_7 * q_7)
+mtblp7af
+sum(mtblp7af)
+F_P7 &lt;- c(0)
+F_P7
+
+
+EHTHMP2 &lt;- c((1 - EHZP2L7 / 2), (1 - EHZP2L7 / 2), EHZP2L7)
+EHTHMP2
+EHTHMP7 &lt;- c((1 - EHZP7L7 / 2), (1 - EHZP7L7 / 2), EHZP7L7)
+EHTHMP7
+EHM_P7 &lt;- c(1 - EHZP6L7)
+EHM_P7
+
+EHTHMP7 &lt;- c((EHM_P7/ 2), (EHM_P7/2), EHZP7L7)
+EHTHMP7
+
+EHM_P2 &lt;- c(1 - EHZP2L7)
+EHTHMP2 &lt;- c((EHM_P2/ 2), (EHM_P2/2), EHZP2L7)
+EHTHMP7 &lt;- c((EHM_P7/ 2), (EHM_P7/2), EHZP7L7)
+mtblfp2 &lt;- c(0, 0 , 0)
+mdlp2df &lt;- data.frame(cbind(mtblp2af, mtblfp2,EHTHMP2))
+mdlp2df
+
+dim(mdlp2df)
+
+mdl2A &lt;- lm(data = mdlp2df, EHTHMP2 ~ mtblp2af + mtblfp2 )
+mdl2A
+summary(mdl2)
+
+
+#mdlp7df &lt;- data.frame(cbind(mtblp7af, mtblfp7,EHTHMP2))
+#mdlp7df
+#mdl2B &lt;- lm(data = mdlp7df, EHTHMP7 ~ mtblp7af + mtblfp7 )
+#mdl2B
+#summary(mdl2)
+</code></pre>
 </section>
 </section>
 <section id="analysis" class="level1">
