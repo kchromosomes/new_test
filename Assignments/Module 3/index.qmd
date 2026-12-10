@@ -196,7 +196,7 @@ afx_locus7
 
 ```{r}
 #Defining frequencies for Locus 7 
-#Genetic Depression
+#Inbreeding Depression
 #population 1
 fq_gdP1 <- gd_locus7[1,]/ sum(gd_locus7[1,])
 fq_gdP1 <- round(fq_gdP1, digits = 3)
@@ -206,8 +206,6 @@ fq_gdP1 <- round(fq_gdP1, digits = 3)
 #Population 6
 fq_gdP6 <- gd_locus7[2,] / sum(gd_locus7[2,])
 fq_gdP6 <- round(fq_gdP6, digits = 3)
-
-fq_gdP6
 
 
 fq_GD <- rbind(fq_gdP1, fq_gdP6)
@@ -219,32 +217,24 @@ fq_GD
 fq_gdfP2 <- gdf_locus7[1,] / sum(gdf_locus7[1,])
 fq_gdfP2 <- round(fq_gdfP2, digits = 3)
 
-fq_gdfP2
-
-
 #Population 7
 fq_gdfP7 <- gdf_locus7[2,] / sum(gdf_locus7[2,])
 fq_gdfP7 <- round(fq_gdfP7, digits = 3)
 
-fq_gdfP7
 
 fq_GDF <- rbind(fq_gdfP2, fq_gdfP7)
 fq_GDF
 
-dim(fq_GDF)
   
 #Fixation
 #Population 3
-fq_afxP3 <-  afx_locus7[1,] / afx_locus7[1,]
-fq_afxP3 <- round(fq_afxP3, digits = 3)
+fq_afxP3 <-  afx_locus7[1,] / sum(afx_locus7[1,])
 
-fq_afxP3
+
 
 #Population 8
-fq_afxP8 <-  afx_locus7[2,] / afx_locus7[2,]
-afx_gcP8 <- round(fq_afxP8, digits = 5)
+fq_afxP8 <-  afx_locus7[2,] / sum(afx_locus7[2,])
 
-fq_afxP8
 
 fq_AFX <- rbind(fq_afxP3, fq_afxP8)
 fq_AFX
@@ -258,26 +248,23 @@ fq_AFX
 #Genetic Inbreeding
 HMP1L7 <- sum(gd_locus7[1,1] + gd_locus7[1,3]) / sum(gd_locus7[1,]) * 100
 HTP1L7 <- 100 - HMP1L7
-HMP1L7
-HTP1L7
+
 
 HMP6L7 <- sum(gd_locus7[2,1] + gd_locus7[2,3]) / sum(gd_locus7[2,]) * 100
 HTP6L7 <- 100 - HMP6L7
-HMP6L7
-HTP6L7
+
 
 GD_HTL7 <- c(HTP1L7, HTP6L7)
 GD_HTL7 <- round(GD_HTL7, digits = 3)
-GD_HTL7
+
 
 GD_HML7 <- c(HMP1L7, HMP6L7)
 GD_HML7 <- round(GD_HML7, digits = 3)
-GD_HML7
 
-T_GD_HTL7 <- cbind(GD_HTL7, GD_HML7)
+T_GD_HTL7 <- rbind(GD_HTL7, GD_HML7)
 
-rownames(T_GD_HTL7) <- c("Pop_1", "Pop_6")
-colnames(T_GD_HTL7) <- c("Homozygosity % ", "Heterozygosity %")
+colnames(T_GD_HTL7) <- c("Pop_1", "Pop_6")
+rownames(T_GD_HTL7) <- c("Homozygosity % ", "Heterozygosity %")
 T_GD_HTL7
 
 
@@ -285,13 +272,11 @@ T_GD_HTL7
 
 HMP2L7 <-  sum(gdf_locus7[1,1] + gdf_locus7[1,3]) / sum(gdf_locus7[1,]) * 100
 HTP2L7 <- 100 - HMP2L7
-HMP2L7
-HTP2L7
+
 
 HMP7L7<-  sum(gdf_locus7[2,1] + gdf_locus7[2,3]) / sum(gdf_locus7[2,]) * 100
 HTP7L7 <- 100 - HMP7L7
-HTP7L7
-HMP7L7
+
 
 GDF_HTL7 <- c(HTP2L7, HTP7L7)
 GDF_HTL7 <- round(GDF_HTL7, digits = 3)
@@ -300,22 +285,20 @@ GDF_HTL7 <- round(GDF_HTL7, digits = 3)
 GDF_HML7 <- c(HMP1L7, HMP7L7)
 GDF_HML7 <- round(GDF_HML7, digits = 3)
 
-T_GDF_HTL7 <- cbind(GDF_HTL7, GDF_HML7)
+T_GDF_HTL7 <- rbind(GDF_HTL7, GDF_HML7)
 
-rownames(T_GDF_HTL7) <- c("Pop_2", "Pop_7")
-colnames(T_GDF_HTL7) <- c("Homozygosity % ", "Heterozygosity %")
+colnames(T_GDF_HTL7) <- c("Pop_2", "Pop_7")
+rownames(T_GDF_HTL7) <- c("Homozygosity % ", "Heterozygosity %")
 T_GDF_HTL7
 
 #Allele Fixation
-HMP3L7 <-  sum(0 + afx_locus7[1,2]) / sum(afx_locus7[1,]) * 100
+HMP3L7 <-  sum(afx_locus7[1,1] + afx_locus7[1,2]) / sum(afx_locus7[1,]) * 100
 HTP3L7 <- 100 - HMP3L7
-HMP3L7
-HTP3L7
 
-HMP8L7<-  sum(0 + afx_locus7[2,2]) / sum(gd_locus7[2,]) * 100
+
+HMP8L7<-  sum(afx_locus7[2,1] + afx_locus7[2,2]) / sum(gd_locus7[2,]) * 100
 HTP8L7 <- 100 - HMP8L7
-HTP8L7
-HMP8L7
+
 
 
 AFX_HTL7 <- c(HTP3L7, HTP8L7)
@@ -327,45 +310,32 @@ AFX_HML7 <- round(AFX_HML7, digits = 3)
 
 
 
-T_AFX_HTL7 <- cbind(AFX_HTL7, AFX_HML7)
+T_AFX_HTL7 <- rbind(AFX_HTL7, AFX_HML7)
 
-rownames(T_AFX_HTL7) <- c("Pop_3", "Pop_8")
-colnames(T_AFX_HTL7) <- c("Homozygosity % ", "Heterozygosity %")
+colnames(T_AFX_HTL7) <- c("Pop_3", "Pop_8")
+rownames(T_AFX_HTL7) <- c("Homozygosity % ", "Heterozygosity %")
 T_AFX_HTL7
 
 
-#colnames(RBHHL3) <- c("Pop_1", "Pop_2", "Pop_3")
-#rownames(RBHHL3) <- c("Homozygosity % ", "Heterozygosity %")
-#RBHHL3
-#RBHHL3.1
 ```
 
 ### Expected and Observed allele freq
 
 ```{r}
-
-
-
 #Expected allele frequencies
 
 #Population 1
 
 E_P1L7 <- c(p =  (2 * p_1 * q_1) / (2 * n_indv))
-E_P1L7 <- round(E_P1L7, digits = 3)
-E_P1L7
 E_Q1L7 <- c( 1 - E_P1L7)
-E_Q1L7 <- round(E_Q1L7, digits = 3)
-E_Q1L7
+
 
 
 #Population 6
 
 E_P6L7 <- c(p =  (2 * p_6 * q_6) / (2 * n_indv))
-E_P6L7 <- round(E_P1L7, digits = 3)
-E_P6L7
 E_Q6L7 <- c( 1 - E_P1L7)
-E_Q6L7 <- round(E_Q1L7, digits = 3)
-E_Q6L7
+
 
 #diff
 DEP_GD <- sum(E_P1L7 - E_P6L7)
@@ -379,20 +349,14 @@ GDEAFL7
 
 #Population 2
 E_P2L7 <- c(p =  (2 * p_2 * q_2) / (2 * n_indv))
-E_P2L7 <- round(E_P2L7, digits = 3)
-E_P2L7
-E_Q2L7 <- c( 1 - E_P2L7)
-E_Q2L7 <- round(E_Q2L7, digits = 3)
-E_Q2L7
 
+E_Q2L7 <- c( 1 - E_P2L7)
 
 #Population 7
 E_P7L7 <- c(p =  (2 * p_7 * q_7) / (2 * n_indv))
-E_P7L7 <- round(E_P2L7, digits = 3)
-E_P7L7
+
 E_Q7L7 <- c( 1 - E_P2L7)
-E_Q7L7 <- round(E_Q2L7, digits = 3)
-E_Q7L7
+
 
 #diff
 DEP_GDF <- sum(E_P2L7 - E_P7L7)
@@ -404,19 +368,15 @@ GDF_EAFL7
 
 #Population 3
 E_P3L7 <- c(p =  (2 * p_3 * q_3) / (2 * n_indv))
-E_P3L7 <- round(E_P3L7, digits = 3)
-E_P3L7
+
 E_Q3L7 <- c( 1 - E_P3L7)
-E_Q3L7 <- round(E_Q3L7, digits = 3)
-E_Q3L7
+
 
 #Population 8
 E_P8L7 <- c(p =  (2 * p_3 * q_3) / (2 * n_indv))
-E_P8L7 <- round(E_P3L7, digits = 3)
-E_P8L7
+
 E_Q8L7 <- c( 1 - E_P3L7)
-E_Q8L7 <- round(E_Q3L7, digits = 3)
-E_Q8L7
+
 
 #diff
 DEP_AFX <- sum(E_P3L7 - E_P8L7)
@@ -433,20 +393,16 @@ AFX_EAFL7
 #Population 1
 
 O_P1L7 <- c(p2o =  2 * (fq_GD[1,1] + fq_GD[1,3]) / (2 * n_indv))
-O_P1L7 <- round(O_P1L7, digits = 3)
-O_P1L7
+
 O_Q1L7 <-c( 1 - O_P1L7 )
-O_Q1L7 <- round(O_Q1L7, digits = 3)
-O_Q1L7
+
 
 #Population 6
 
 O_P6L7 <- c(p2o =  2 * (fq_GD[2,1] + fq_GD[2,3]) / (2 * n_indv))
-O_P6L7 <- round(O_P6L7, digits = 3)
-O_P6L7
+
 O_Q6L7 <-c( 1 - O_P6L7 )
-O_Q6L7 <- round(O_Q6L7, digits = 3)
-O_Q6L7
+
 
 #diff
 DOP_GD <- sum(O_P1L7 - O_P6L7)
@@ -460,19 +416,15 @@ GD_OAFL7
 #Population 2
 
 O_P2L7 <- c(p2o =  2 * (fq_GDF[1,1] + fq_GDF[1,3]) / (2 * n_indv))
-O_P2L7 <- round(O_P2L7, digits = 3)
-O_P2L7
+
 O_Q2L7 <-c( 1 - O_P2L7 )
-O_Q2L7 <- round(O_Q2L7, digits = 3)
-O_Q2L7
+
 
 #Population 7
 
 O_P7L7 <- c(p2o =  2 * (fq_GDF[2,1] + fq_GDF[2,3]) / (2 * n_indv))
-O_P7L7 <- round(O_P7L7, digits = 3)
-O_P7L7
+
 O_Q7L7 <-c( 1 - O_P7L7 )
-O_Q7L7 <- round(O_Q7L7, digits = 3)
 
 #diff
 DOP_GDF <- sum(O_P2L7 - O_P7L7)
@@ -486,20 +438,16 @@ GDF_OAFL7
 #Population 3
 
 O_P3L7 <- c(p3o =  2 * (fq_AFX[1,1] + fq_AFX[1,2]) / (2 * n_indv))
-O_P3L7 <- round(O_P3L7, digits = 3)
-O_P3L7
+
 O_Q3L7 <-c( 1 - O_P3L7 )
-O_Q3L7 <- round(O_Q3L7, digits = 3)
-O_Q3L7
+
 
 #Population 8
 
 O_P8L7 <- c(p2o =  2 * (fq_AFX[2,1] + fq_AFX[2,2]) / (2 * n_indv))
-O_P8L7 <- round(O_P8L7, digits = 3)
-O_P8L7
+
 O_Q8L7 <-c( 1 - O_P8L7 )
-O_Q8L7 <- round(O_Q8L7, digits = 3)
-O_Q8L7
+
 
 #diff
 DOP_AFX <- sum(O_P3L7 - O_P8L7)
@@ -509,15 +457,6 @@ DOQ_AFX <- sum(O_Q3L7 - O_Q8L7)
 AFX_OAFL7 <- cbind(O_P3L7, O_P8L7,DOP_GD, O_Q3L7, O_Q8L7, DOQ_GD)
 AFX_OAFL7
 
-
-
-#AEPFL3 <- cbind(E_P2L3, E_P3L3, E_P4L3)
-#AEQFL3 <- cbind(E_Q2L3, E_Q3L3, E_Q4L3)
-
-#AEAFL3 <- rbind(AEPFL3, AEQFL3)
-#colnames(AEAFL3) <- c("Population 2", "Population 3", "Population 4")
-#rownames(AEAFL3) <- c("P Frequency", "Q Frequency")
-#AEAFL3
 ```
 
 ### Expected and Observed Heterozygosity
@@ -530,32 +469,32 @@ Below I calculated expected and observed heterozygosity between each population 
 #For populations 1
 
 EHZP1L7 <- c(Aa =  2 * p_1 * q_1)
-EHZP1L7 
+ 
 
 #Population 6
 EHZP6L7 <- c(Aa =  2 * p_6 * q_6)
-EHZP6L7 
+ 
 
 #For populations 2 
 
 EHZP2L7 <- c(Aa =  2 * p_2 * q_2)
-EHZP2L7 
+ 
 
 #For population 7
 EHZP7L7 <- c(Aa =  2 * p_7 * q_7)
-EHZP7L7 
+ 
 
 
 #For populations 3
 
 EHZP3L7 <- c(Aa =  2 * p_3 * q_3)
-EHZP3L7 
+ 
 
 #For population 8
 EHZP8L7 <- c(Aa =  2 * p_8 * q_8)
-EHZP8L7 
+ 
 
-#AEHZL7 <- rbind(EHZP1L7, EHZP2L7, EHZP3L7)
+AEHZL7 <- cbind(EHZP1L7,EHZP6L7, EHZP2L7,EHZP7L7, EHZP3L7,EHZP8L7)
 
 #AEHZL7
 
@@ -564,52 +503,42 @@ EHZP8L7
 #Population 1
 
 OHZP1L7 <- c(Aa =  fq_GD[1,2])
-OHZP1L7 
+ 
 
 #Population 6
 
 OHZP6L7 <- c(Aa =  fq_GD[2,2])
-OHZP6L7 
+ 
 
 #Population 2
 OHZP2L7 <- c(Aa =  fq_GDF[1,2])
-OHZP2L7 
 
 #Population 7
 OHZP7L7 <- c(Aa =  fq_GDF[2,2])
-OHZP7L7 
+ 
 
 #Population 3
 OHZP3L7 <- c(Aa =  fq_AFX[1,2])
-OHZP3L7 
+ 
 
 #Population 8
 
 OHZP8L7 <- c(Aa =  fq_AFX[2,2])
-OHZP8L7 
+ 
+AOHZL7 <- cbind(OHZP1L7,OHZP6L7, OHZP2L7,OHZP7L7, OHZP3L7,OHZP8L7)
 
-#Inbreeding
-AOHZGDL7 <- rbind(OHZP1L7, OHZP3L7)
-AOHZGDL7
 
-#Drift
-AOHZGDFL7 <- rbind(OHZP2L7, OHZP6L7)
-AOHZGDFL7
+HEHO_pooled <- data.frame(rbind(AEHZL7, AOHZL7))
+colnames(HEHO_pooled) <- c("Pop_1", "Pop_6", "Pop_2", "Pop_7", "Pop_3", "Pop_8")
+rownames(HEHO_pooled) <- c("Expected", "Observed")
 
-#Fixation
-
-AOHZAFXL7 <- rbind(OHZP3L7, OHZP6L7)
-AOHZAFXL7
-fq_AFX
+HEHO_pooled
 ```
 
 ### FIS Testing
 
-Calculations for FIS
-
 ```{r}
-#FIs = Ho - He / He or something
-#yeah booooyyyyy
+#FIs = Ho - He / He
 
 
 #Population 1
@@ -653,127 +582,168 @@ colnames(AFX_FC) <- paste0("F-value")
 AFX_FC
 ```
 
-### HWE Statistical Tests
-
-.....
+### Chi-squared Values
 
 ```{r}
- ###
+#X2 = (Ho - He) ^ 2 / He
+
+
+#Population 1
+GD_X2P1 <- ((OHZP1L7 - EHZP1L7)^2/EHZP1L7)
+
+#Population 6
+GD_X2P6 <- ((OHZP6L7 - EHZP6L7)^2/EHZP6L7)
+
+#Comparison Table
+GD_X2 <- data.frame(rbind(GD_X2P1, GD_X2P6))
+rownames(GD_X2) <- c("Pop 1", "Pop 6")
+colnames(GD_X2) <- paste0("X^2-value")
+GD_X2
+
+
+#Population 2
+GDF_X2P2 <- ((OHZP2L7 - EHZP2L7)^2/EHZP2L7)
+
+#Population 7
+GDF_X2P7 <- ((OHZP7L7 - EHZP7L7)^2/EHZP7L7)
+
+#Comparison Table
+GDF_X2 <- data.frame(rbind(GDF_X2P2, GDF_X2P7))
+rownames(GDF_X2) <- c("Pop 2", "Pop 7")
+colnames(GDF_X2) <- paste0("X^2-value")
+GDF_X2
+
+
+#Population 3
+AFX_X2P3 <- ((OHZP3L7 - EHZP3L7)^2/EHZP3L7)
+
+#Population 8
+AFX_X2P8 <- ((OHZP8L7 - EHZP8L7)^2/EHZP8L7)
+
+#Comparison Table
+AFX_X2 <- data.frame(rbind(AFX_X2P3, AFX_X2P8))
+rownames(AFX_X2) <- c("Pop 3", "Pop 8")
+colnames(AFX_X2) <- paste0("X^2-value")
+AFX_X2
 ```
-
-### Variable Glossary
-
-...
 
 # Figures
-
-### Genotype Counts
-
-```{r}
-#Grouped Graphs for Genotype Counts
-
-#Genetic Depression: Populations 1 & 6
-par(mfrow = c(1,2))
-
-ylimgc <- c(0, 40)
-gd_locus7R <- round(gd_locus7, digits = 2)
-
-SPGCL3 <- barplot(gd_locus7, col=colors()[c(36, 12)], border = "white", font.axis = 1, beside = T, xlab="Genotype Count", main = "Locus 7 Frequencies", font.lab=1, ylim = ylimgc)
-colnames(SPGCL3) <- c("aa", "Aa", "AA")
-text(x = SPGCL3, y = gd_locus7, labels = gd_locus7R, adj = c(.5, -0.75), cex = .5, col = "black")
-
-plot.new()
-legend("center", legend = c("Pop1", "Pop6"), col = colors()[c(36, 12, 55)], lty = 1, bty = "n")
-```
 
 ### Genotype Frequencies
 
 ```{r}
-#Grouped Graphs for Genotype Frequencies
+#Grouped Graphs for Genotype Counts
+
+#Inbreeding Depression: Populations 1 & 6
 par(mfrow = c(1,2))
 
-ylimfq <- c(0, 1)
-fq_GDR <- round(fq_GD, digits = 2)
+ylimgc <- c(0, 0.75)
+gf_locus7R <- round(fq_GD, digits = 2)
 
-SPGFL7 <- barplot(fq_GD, col=colors()[c(36, 12)], border = "white", font.axis = 1, beside = T, xlab="Label", main = "Locus 7 GEN DEP Frequencies", font.lab= 1, ylim = ylimfq)
-colnames(SPGFL7) <- c("aa", "Aa", "AA")
-text(x = SPGFL7, y = fq_GD, labels = fq_GDR, adj = c(.5, -0.75), cex = .5, col = "black")
+PGD <- barplot(fq_GD, col=colors()[c(36, 12)], border = "white", font.axis = 1, beside = T, xlab="Genotype Frequency", main = "Inbreeding Depression", font.lab=1, ylim = ylimgc)
+colnames(PGD) <- c("aa", "Aa", "AA")
+text(x = PGD, y = fq_GD, labels = fq_GD, adj = c(.5, -0.75), cex = .5, col = "black")
 
 plot.new()
-legend("center", legend = c("Pop1", "Pop6"), col = colors()[c(36, 12)], lty = 1, bty = "n")
+legend("center", legend = c("Pop1", "Pop6"), col = colors()[c(36, 12, 46)], lty = 1, bty = "n")
 
+#Genetic Drift: Populations 2 & 7
+par(mfrow = c(1,2))
+
+ylimgc <- c(0, 1)
+fq_GDF <- round(fq_GDF, digits = 2)
+
+PGD <- barplot(fq_GDF, col=colors()[c(27, 89)], border = "white", font.axis = 1, beside = T, xlab="Genotype Count", main = "Genetic Drift", font.lab=1, ylim = ylimgc)
+colnames(PGD) <- c("aa", "Aa", "AA")
+text(x = PGD, y = fq_GDF, labels = fq_GDF, adj = c(.5, -0.75), cex = .5, col = "black")
+
+plot.new()
+legend("center", legend = c("Pop2", "Pop7"), col = colors()[c(27, 89)], lty = 1, bty = "n")
+
+#Allele Fixation: Populations 3 & 8
+par(mfrow = c(1,2))
+
+ylimgc <- c(0, 1)
+fq_AFX <- round(fq_AFX, digits = 2)
+
+PAFX <- barplot(fq_AFX, col=colors()[c(32, 73)], border = "white", font.axis = 1, beside = T, xlab="Genotype Count", main = "Allele Fixation", font.lab=1, ylim = ylimgc)
+colnames(PAFX) <- c("Aa", "AA")
+text(x = PAFX, y = fq_AFX, labels = fq_AFX, adj = c(.5, -0.75), cex = .5, col = "black")
+
+plot.new()
+legend("center", legend = c("Pop3", "Pop8"), col = colors()[c(32, 73)], lty = 1, bty = "n")
 ```
 
 ### Heterozygosity vs. Homozygosity
 
 ```{r}
+#Inbreeding Depression
 ##########dont know why labels arent showin up right##############
 par(mfrow = c(1,2))
-
- 
-Tgdbp1 <-c(57.78, 42.22)
-Tgdbp6 <- c(24.44, 75.56 )
 ylimtgd <- c(0,115)
 
-T_GD_HTL7.BP <- cbind(Tgdbp1, Tgdbp6)
+T_GD_HTL7.BP <- T_GD_HTL7
 
-SPHHL7 <- barplot(T_GD_HTL7.BP, col=colors()[c(36,12)], border = "white", font.axis = 1, ylab = "Percent", xlab = "Populations", main = "Homo. & Het. of Pop 1 & 6", font.lab = 1, ylim = ylimtgd) 
-text(x = T_GD_HTL7.BP, y = T_GD_HTL7, labels = T_GD_HTL7, adj = c(.5, -0.5), cex = .8, col = "black")
+SPHHL7 <- barplot(T_GD_HTL7.BP, col=colors()[c(36,12)], border = "white", font.axis = 1, ylab = "Percent", xlab = "Populations", main = "Diversity in Inbreeding Populations", font.lab = 1, ylim = ylimtgd) 
+text(x = T_GD_HTL7, y = T_GD_HTL7, labels = T_GD_HTL7, adj = c(.5, -0.5), cex = .8, col = "black")
 
 
 plot.new()
 legend("center", legend = c("Homozygous", "Heterozygous"), col = colors()[c(36, 12)], lty = 1, bty = "n")
-```
 
-### Expected & Observed Allele Frequencies
-
-```{r}
+#Genetic Drift
 par(mfrow = c(1,2))
-ylimfqh <- c(0, 1.1)
+ylimtgd <- c(0,115)
 
-OAFBP <- barplot(GD_OAFL7, col=colors()[c(36, 12, 55)], border = "white", font.axis = 1, beside = T, xlab="Expected AF Locus7", font.lab=1, ylim = ylimfqh)
-#rownames(AEAFL11) <- c("P_p2", "QP2", "P_P3", "QP3", "P_P4", "QP4")
-text(x = OAFBP, y = GD_OAFL7, labels = GD_OAFL7, adj = c(.5, -0.5), cex = .75, col = "black")
+T_GDF_HTL7.BP <- T_GDF_HTL7
 
-plot.new()
-legend("center", legend = c("Pop1", "Pop6"), col = colors()[c(36, 12)], lty = 1, bty = "n")
-
-par(mfrow = c(1,2))
-EAFBP <- barplot(GDEAFL7, col=colors()[c(36, 12, 55)], border = "white", font.axis = 1, beside = T, xlab="ObsvLocus3_Hohz", font.lab=1, ylim = ylimfqh)
-#rownames(AOAFL11) <- c("Pop2", "Pop3", "Pop4")
-text(x = EAFBP, y = GDEAFL7, labels = GDEAFL7, adj = c(.5, -0.5), cex = .75, col = "black")
+GDFHT <- barplot(T_GDF_HTL7.BP, col=colors()[c(27,89)], border = "white", font.axis = 1, ylab = "Percent", xlab = "Populations", main = "Diversity & Genetic Drift", font.lab = 1, ylim = ylimtgd) 
+text(x = T_GDF_HTL7, y = T_GDF_HTL7, labels = T_GDF_HTL7, adj = c(.5, -0.5), cex = .8, col = "black")
 
 
 plot.new()
-legend("center", legend = c("Pop1", "Pop6"), col = colors()[c(36, 12)], lty = 1, bty = "n")
+legend("center", legend = c("Homozygous", "Heterozygous"), col = colors()[c(27, 89)], lty = 1, bty = "n")
+
+#not too sure whats going on here
+
+#Fixation
+par(mfrow = c(1,2))
+ylimtgd <- c(0,115)
+
+AFX_HTL7.BP <- T_AFX_HTL7
+
+AFXHT <- barplot(AFX_HTL7.BP, col=colors()[c(32, 73)], border = "white", font.axis = 1, ylab = "Percent", xlab = "Populations", main = "Diversity & Genetic Drift", font.lab = 1, ylim = ylimtgd) 
+text(x = T_AFX_HTL7, y = T_AFX_HTL7, labels = T_AFX_HTL7, adj = c(.5, -0.5), cex = .8, col = "black")
+
+
+plot.new()
+legend("center", legend = c("Homozygous", "Heterozygous"), col = colors()[c(32,73)], lty = 1, bty = "n")
 ```
 
 ### Expected and Observed Heterozygosity
 
 ```{r}
-
+#Inbreeding Depression
 par(mfrow = c(1,2))
 ylimfqh <- c(0, 1)
 
 EHZV <- matrix(cbind(EHZP1L7, OHZP1L7, EHZP6L7, OHZP6L7))
 rownames(EHZV) <- c("Pop1", "Pop6", "P1", "P6")
 
-EHZBP <- barplot(EHZV, col=colors()[c(36, 12, 55, 78)], border = "white", font.axis = 1, beside = T, xlab="ExpectedLocus7_hz", font.lab=1, ylim = ylimfqh)
-text(x = EHZBP, y = EHZBP, labels = EHZV, adj = c(.5, -0.5), cex = .75, col = "black")
+EHZBP <- barplot(EHZV, col=colors()[c(36, 12, 55, 78)], border = "white", font.axis = 1, beside = T, xlab="Expected and Observed Heterozygosity", font.lab=1, ylim = ylimfqh)
+text(x = EHZBP, y = EHZV, labels = EHZV, adj = c(.5, -0.5), cex = .75, col = "black")
 
 plot.new()
-legend("center", legend = c("Expected P1", "ObservedP1", "ExpectedP6", "Observedp6"), col = colors()[c(36, 12, 55, 78)], lty = 1, bty = "n")
+legend("center", legend = c("Expected Pop 1", "Observed Pop 1", "Expected Pop 6", "Observed Pop 6"), col = colors()[c(36, 12, 55, 78)], lty = 1, bty = "n")
 ```
 
 ### Boxplots
 
-Showing deviation...
-
 ```{r}
 par(mfrow = c(1,3))
-boxplot(fq_GD)
-boxplot(fq_GDF)
-boxplot(fq_AFX)
+boxplot(fq_GD, main = "Inbreeding Depression")
+boxplot(fq_GDF, main = "Genetic Drift at n=45")
+boxplot(fq_AFX, main = "Allele Fixation")
 #These essentially just show that populations one and 6 have the most variation. 
 #How do things (F) change with using obsv instead of expected?
 
@@ -781,10 +751,7 @@ boxplot(fq_AFX)
 
 ### Statistical Analysis
 
-boop
-
-```{#AH}
-#Model building sux
+``` r
 
 mtblp1af <- c( p_1^2, q_1^2, 2 * p_1 * q_1)
 mtblp1af
@@ -804,7 +771,7 @@ EHTHMP6
 EHTHMP6 <- c((1 - EHZP6L7 / 2), (1 - EHZP6L7 / 2), EHZP6L7)
 EHM_P6 <- c(1 - EHZP6L7)
 EHM_P6
- 
+
 EHTHMP6 <- c((EHM_P6/ 2), (EHM_P6/2), EHZP6L7)
 EHTHMP6
 
@@ -817,7 +784,7 @@ mdl1p1df <- data.frame(cbind(mtblp1af, mtblfp1,EHTHMP6))
 mdl1p1df
 
 dim(mdl1p1df)
-    
+
 mdl1 <- lm(data = mdl1p1df, EHTHMP1 ~ mtblp1af + mtblfp1 )
 mdl1
 summary(mdl1)
@@ -862,9 +829,173 @@ summary(mdl2)
 #mdl2B <- lm(data = mdlp7df, EHTHMP7 ~ mtblp7af + mtblfp7 )
 #mdl2B
 #summary(mdl2)
-
 ```
 
 # Analysis
 
+### General population simulation notes
+
+In order to detect changes in a population to an accurate degree, with a p-value of 0.05, the sample number needs to be about 400. I used this information to amend the original amount of individuals sampled per population. The changes in allele frequencies between n_indv at 45, 400 and 2500 are discussed briefly in the analysis section. For this, I didn’t generate different variables based on different numbers of individuals because these were not generated by a function, so a lot of manual duplication would be required. Instead, I changed the variable at the beginning of the code and ran it 3 separate times, and compiled that information for use for the analysis portion. 
+
+- **Population 6**: Mirrors population 1 but shows consequences of inbreeding. The inbreeding coefficient (F) is, “the probability that an individual has twoo alleles at a locus that are identical by descent, ranging from 0 (not-inbred) to 1 (completely inbred). Since it reflects the degree of inbreeding in a population, it influences the frequency of homo and heterozygotes. 
+
+  - F-values: FST is the measure of genetic differentiation over sub-populations. FIS & FIT are measures of the deviation from HWP within subpopulations and the total population, respectively. 
+
+  - Negative-assortative mating results in a negative FIS value, which increases heterozygosity. The inverse is true, wherein positive-assortative mating results in a positive FIS value and an increase in homozygosity. 
+
+  - Offspring of self-fertilization has an F-value of 0.5, Offspring of full-siblings or parent-offspring have an F-value of 0.25, offspring of half-siblings have aF-value of 0.125, and first cousins have a value of 0.0625.
+
+  - Genetic drift or the inbreeding effect of small populations shows that all individuals of a small population eventually become related over time, which increases the populations’ average FST, resulting in a gradual loss of heterozygosity. 
+
+    - Types of inbreeding coefficients
+
+      - Pedigree-F = (sum) (½\^ (n + n’ + 1)) \* 1FA
+
+      - FA is the inbreeding coefficient of an ancestor and n and n’ are the number of generations from each parent to the common ancestor. #F(ROH) is the genomic F, which is obtained by assessing runs of homozygosity; analyzing SNP arrays, for example, to locate inherited chromosome copies that have the exact same genetic variants (homozygous genotypes) inherited from a shared ancestor.)
+
+      - Actual autozygosity (inheriting two identical copies of a gene or DNA segment from a common ancestor) can vary to a wider degree than the pedigree’s expected average. 
+
+  - In defining population 6, I am setting the F-value as a range (listed earlier), from which to randomly sample. The sampled value is used in the probability equation provided. It has been modified; p_6\^2, ((2 \* p_6 \* q_6) \* (1- F_p6)), q_6\^2))
+
+- **Population 7**: Mirrors population 2 but shows consequences of genetic drift. 
+
+  - Heterozygotes are affected/determined by 2(pq)(1-FST). The p & q values here are based on observed, vs expected. 
+
+    - Values of 0.00 - 0.05 show little to no drift, so there is high gene flow within the population.
+
+    - Values of 0.05-0.15 show moderate, ongoing drift in partially isolated subpopulations with limited gene flow.
+
+    - Values of 0.15 - 0.25 show strong genetic drift and prolonged isolation. In this case, sub-populations have noticably diverged in allele frequencies.
+
+    - Values greater than 0.25 show severe-drift, or near complete isolation. In this case, sub-populations are approaching fixation for different alleles.
+
+    - A value of 1 indicates complete fixation, and a value of 0.5 indicates strong genetic diversification and low gene flow. 
+
+    - The sample range for f-values are set to reflect possible variations from, 0.05-0.15 by increments of 0.5. The sampled F-value was 0.25.
+
+- **Population 8**: Mirrors population 3 but shows consequences of allele fixation. The sample range for this population’s F-value was set between 0.25-0.95 by increments of 0.10, to reflect mild to near-complete fixation. 
+
+## FIS Testing
+
+FIS = (Ho - He) / He; observed heterozygosity - expected heterozygosity, divided by expected heterozygosity. For that section, observed heterozygosity was calculated from the allele frequencies from the generated populations, and expected heterozygosity was calculated from the allele frequencies used to generate the simulated populations. 
+
+## HWE Statistical Tests and Model Building
+
+ I’m having trouble defining models based on single generated populations & placing model-pairs on graphs for comparison sake (scatter-plots with a fitted line)Pearson’s x\^2 test could be used. As cited by Hedrick (in terms of pop gen equations) It is the sun of (O-E)\^2/E. K is the number of genotype classes, so degrees of freedom are k-1. 
+
+- If the sample size is too low, then the study is underpowered. Values below the set significance level require rejecting  Ho. Large chi2 values denote large deviations between the observed and expected values. 
+
+# **Analysis**
+
+[Note:]{.underline}
+
+Rather than viewing the results through a generational lens, in which mirrored populations are the off-spring of the original populations, viewing them as separate populations would provide more leeway for theoretical extrapolation. This is because any deviation from HWE noted within a single generation is too small a sample set to accurately describe any wholesale, longterm mechanisms taking place in a po\[ulation. 
+
+## **Inbreeding**
+
+#### Intro & Mechanisms
+
+As mentioned previously, inbreeding within populations can occur to certain degrees. This is theoretically separate from positive and negative assortative mating, which I originally conflated with this concept. Although, positive assortative mating is similar in that it results in an increase in homozygosity. Inbreeding impacts the entire genome whereas assortative mating impacts genes correlated with the favorable traits between mating pairs. With this in mind, I expected to see an increase in homozygosity in Population 6 in comparison to Population 1. In terms of what biological mechanisms could cause the initial difference in expected genotype frequencies for each population, there are many possibilities. 
+
+If Population 6 is seen as a sub-population of population 1, then the inbreeding could be the result of  a bottleneck caused by habitat fragmentation, overpredation (or overgrazing, in this case), habitat degradation causing increasing habitat fragmentation or the result of  an epidemic which wiped out the majority of the previous population. The degree of inbreeding dictates the degree of homozygosity, so over time one expects to see the results of inbreeding  depression and allele fixation.  This also realistically leads to the decline of overall fitness in a population, and can result in the fixation of detrimental or lethal alleles, further depreciating the viability of a population. Small population size in terms of populations in a habitat fragment can also impact drift, which is a mechanism that removes genetic variation from a population. Populations that have a founder-effect, where a small amount of individuals repopulate a niche, also have higher degrees of inbreeding compared to larger populations in more stable habitats.
+
+#### Stats & Data:
+
+|                               |
+|-------------------------------|
+| Inbreeding: Populations 1 & 6 |
+|                               |
+|                               |
+| Genotype Counts               |
+| Population 1                  |
+| Population 6                  |
+| Allele Frequency              |
+| Population 1                  |
+| Population 6                  |
+| Expected Heterozygosity       |
+| Pop 1                         |
+| Pop 6                         |
+| Observed Heterozygosity       |
+| Pop 1                         |
+| Pop 6                         |
+| FIS                           |
+| Pop 1                         |
+| Pop 6                         |
+| χ\^2                          |
+| Pop 1                         |
+| Pop 6                         |
+
+## **Genetic Drift**
+
+#### Intro & Mechanisms
+
+	Genetic drift is like the mysterious stranger in the corner that happens to infiltrate a small group’s celebration. Present in most concepts previously discussed, it is the mechanism that describes the decay of heterozygosity in a population; inherently reducing genetic diversity within it. According to Hedrick, it has a time scale of 2N generations, so it is not a concept that can be accurately cited as the sole mechanism of change when viewing the changes in allele frequencies after one, or even 5 generations. 
+
+	The changes in Population 7 as compared to population 2 are based on a randomly sampled F-value of 0.05, which correlates to a population experiencing little to no drift, and where there is actually a high degree of gene flow within the population. Populations with high gene flow see increases in heterozygosity. Gene flow is the, “...transfer of genetic material between populations through migration of individuals or seeds…”(pg. 365 ) which, in turn,  increases heterozygosity within these populations and reduces the differences between compared populations. Smaller rates of gene flow can lead to a slower increase in heterozygosity but still encourages the sexual function of a population (more fecund populations with higher rates of reproductive fitness). Smaller populations can see higher rates of genetic drift. Gene flow also helps 
+
+#### Stats & Data:
+
+|                                  |
+|----------------------------------|
+| Genetic Drift: Populations 2 & 7 |
+|                                  |
+|                                  |
+| Genotype Counts                  |
+| Population 2                     |
+| Population 7                     |
+| Allele Frequency                 |
+| Population 2                     |
+| Population 7                     |
+| Expected Heterozygosity          |
+| Population 2                     |
+| Population 7                     |
+| Observed Heterozygosity          |
+| Population 2                     |
+| Population 7                     |
+| FIS                              |
+| Population 2                     |
+| Population 7                     |
+| χ\^2                             |
+| Population 2                     |
+| Population 7                     |
+
+### **Allele Fixation**
+
+#### Intro & Mechanisms
+
+This was the most satisfying of the bunch. When choosing the populations to mirror(using the sample function in R) the last population chosen to mirror fixation already had defined allele frequencies which aligned with fixation. So, this segment wound up being a comparison of the degree of fixation within two populations that are rather close to complete fixation. 
+
+Allele fixation is the biological process wherein an allele is essentially lost to the population. Frequency dependent selection can hasten allele fixation within a population. This can also happen as a result of genetic drift. In an infinite population, where no genetic drift occurs, favorable selection can result in the fixation of the favorable allele. Fixation could be the result of prolonged inbreeding depression, high rates of genetic drift or positive selection. The gradual, incremental exposure of harmful recessive alleles can also result in further allele fixation. The process of purging harmful alleles from a small, recently divided subpopulation could result in the fixation of these harmful alleles instead. In the case of fixation, selection is about to purge deleterious or harmful alleles. Purging is the natural selection against such alleles. 
+
+#### Stats & Data:
+
+|                                    |
+|------------------------------------|
+| Allele Fixation: Populations 3 & 8 |
+|                                    |
+|                                    |
+| Genotype Counts                    |
+| Population 3                       |
+| Population 8                       |
+| Allele Frequency                   |
+| Population 3                       |
+| Population 8                       |
+| Expected Heterozygosity            |
+| Population 3                       |
+| Population 8                       |
+| Observed Heterozygosity            |
+| Population 3                       |
+| Population 8                       |
+| FIS                                |
+| Population 3                       |
+| Population 8                       |
+| χ\^2                               |
+| Population 3                       |
+| Population 8                       |
+
 # References
+
+1.  Working File for Notes & Analyses
+    1.  <https://docs.google.com/document/d/1SYM1oIuiGswB_QqCMJOcM-f_ijbRnZrz_kMwcWsPUrA/edit?usp=sharing>
+2.  Concepts & Such
+    1.  Hedrick, P. (2011). *Genetics of populations*. Jones & Bartlett Learning.
