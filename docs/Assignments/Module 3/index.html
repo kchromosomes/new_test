@@ -173,7 +173,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#genotype-frequencies" id="toc-genotype-frequencies" class="nav-link" data-scroll-target="#genotype-frequencies">Genotype Frequencies</a></li>
   <li><a href="#heterozygosity-vs.-homozygosity" id="toc-heterozygosity-vs.-homozygosity" class="nav-link" data-scroll-target="#heterozygosity-vs.-homozygosity">Heterozygosity vs.&nbsp;Homozygosity</a></li>
   <li><a href="#expected-and-observed-heterozygosity-1" id="toc-expected-and-observed-heterozygosity-1" class="nav-link" data-scroll-target="#expected-and-observed-heterozygosity-1">Expected and Observed Heterozygosity</a></li>
-  <li><a href="#boxplots" id="toc-boxplots" class="nav-link" data-scroll-target="#boxplots">Boxplots</a></li>
+  <li><a href="#box-plots" id="toc-box-plots" class="nav-link" data-scroll-target="#box-plots">Box-plots</a></li>
   <li><a href="#statistical-analysis" id="toc-statistical-analysis" class="nav-link" data-scroll-target="#statistical-analysis">Statistical Analysis</a></li>
   </ul></li>
   <li><a href="#analysis" id="toc-analysis" class="nav-link" data-scroll-target="#analysis">Analysis</a>
@@ -188,6 +188,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#genetic-drift" id="toc-genetic-drift" class="nav-link" data-scroll-target="#genetic-drift"><strong>Genetic Drift</strong></a>
   <ul class="collapse">
   <li><a href="#allele-fixation" id="toc-allele-fixation" class="nav-link" data-scroll-target="#allele-fixation"><strong>Allele Fixation</strong></a></li>
+  <li><a href="#overall-differences-between-allele-frequencies-for-all-6-populations-3-sample-sizes" id="toc-overall-differences-between-allele-frequencies-for-all-6-populations-3-sample-sizes" class="nav-link" data-scroll-target="#overall-differences-between-allele-frequencies-for-all-6-populations-3-sample-sizes">Overall Differences between Allele Frequencies for all 6 Populations &amp; 3 Sample Sizes</a></li>
   </ul></li>
   </ul></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
@@ -464,30 +465,9 @@ Indv_E6               Aa               AA               AA</code></pre>
 <p>These are generated populations each with unique allele frequencies defined by me to simulate deviations from HWE, such as habitat fragmentation, genetic migration and inbreeding.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Population 6: Mirrors Population 1 but shows consequences of inbreeding</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="co">#The inbreeding co-efficient  (F) is "The probability that an individual has two alleles at a locus that are identical by descent, ranging from 0 (non-inbred) to 1 (completely inbred). Since it reflects the degree of inbreeding in a population, it influences the frequency and homozygotes and heterozygotes."</span></span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="co">#FIS: INBREEDING WITHIN A SINGLE SUB-POPULAITON</span></span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Pedigree F = (sum) (1/2 ^ (n + n' + 1 )) * 1 + Fa</span></span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="co">#Fa is the inbreeding coefficient of an ancestor and n and n' are the number of generations from each parent to the common ancestor.</span></span>
-<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="co">#F(ROH) is the genomic F; which is obtained by assessing runs of homozygosity. Actual autozygosty can vary to a wider degree than the pedigree expected average. </span></span>
-<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="co">#Offspring of self-fertilization F = 0.50. </span></span>
-<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a><span class="co">#Offspring of full-siblings or parent-offspring F = 0.25</span></span>
-<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a><span class="co">#Offspring of half-siblings F = 0.125(1-F)</span></span>
-<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a><span class="co">#Offspring of first cousings F = 0.0625 </span></span>
-<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a><span class="co">#Negative Assortive mating results in a negative Fis value which increases heterozygosity </span></span>
-<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a><span class="co">#Genetic drift or inbreednig effect of small populations shows that all individuals of a small population eventually become related over time, which increases the population's average Fst, leading to a gradual loss of heterozygosity. </span></span>
-<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a><span class="co">#Introducing the F-value within the genotype (?) frequency equation looks like: </span></span>
-<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a><span class="co">#Since inbreeding redistributes genotypes, allele frequencies themselves do not change. </span></span>
-<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a><span class="co">#Homo A' = p^2 + pF (or, p^2 + pqF)</span></span>
-<span id="cb21-21"><a href="#cb21-21" aria-hidden="true" tabindex="-1"></a><span class="co">#homo A = q^2 + pqF</span></span>
-<span id="cb21-22"><a href="#cb21-22" aria-hidden="true" tabindex="-1"></a><span class="co">#heterozygote: 2pq(1-F)</span></span>
-<span id="cb21-23"><a href="#cb21-23" aria-hidden="true" tabindex="-1"></a>F_valuesP6 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.0625</span>, <span class="fl">0.125</span>, <span class="fl">0.25</span>, <span class="fl">0.5</span>)</span>
-<span id="cb21-24"><a href="#cb21-24" aria-hidden="true" tabindex="-1"></a>F_p6 <span class="ot">&lt;-</span> <span class="fu">sample</span>(F_valuesP6, <span class="dv">1</span>)</span>
-<span id="cb21-25"><a href="#cb21-25" aria-hidden="true" tabindex="-1"></a>F_p6</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>F_valuesP6 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.0625</span>, <span class="fl">0.125</span>, <span class="fl">0.25</span>, <span class="fl">0.5</span>)</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>F_p6 <span class="ot">&lt;-</span> <span class="fu">sample</span>(F_valuesP6, <span class="dv">1</span>)</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>F_p6</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.125</code></pre>
 </div>
@@ -684,20 +664,10 @@ Indv_F.43               aa               AA               AA
 Indv_F.44               Aa               Aa               AA
 Indv_F.45               AA               aa               AA</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Population 7: Mirrors Population 2 but shows consequences of genetic drift after x generations</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="co">#FST: INBREEDING BETWEEN SUBPOPULATIONS</span></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="co">#FIT: INBREEDING ACROSS THE WHOLE POPULATION</span></span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="co">#Heterozygous affect 2(pq)(1-Fst)</span></span>
-<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="co">#pq in above equations have little hats, basically the same as population 6's equation but fashionable</span></span>
-<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="co">#values of 0.00-0.05 show little to no drift. There is high gene flow</span></span>
-<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="co">#values of 0.05-0.15 show moderate, ongoing genetic drift in partially isolated subpopulations with limited gene flow</span></span>
-<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a><span class="co">#values of 0.15-0.25 shows strong genetic drift and polonged isolation; sub-populations have noticably diverged in allele frequencies</span></span>
-<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a><span class="co">#values greater then 0.25 show severe-drift or near coplete isolation. Subpopulations are approachinng fixation for different alleles (FST = 1.0 for complete fixation)</span></span>
-<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>F_values_P7 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.10</span>, <span class="fl">0.15</span>, <span class="fl">0.20</span>, <span class="fl">0.25</span>)</span>
-<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>Fst_p7 <span class="ot">&lt;-</span> <span class="fu">sample</span>(F_values_P7, <span class="dv">1</span>)</span>
-<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a>Fst_p7</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Population 7: Mirrors Population 2 but shows consequences of genetic drift </span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>F_values_P7 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.10</span>, <span class="fl">0.15</span>, <span class="fl">0.20</span>, <span class="fl">0.25</span>)</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>Fst_p7 <span class="ot">&lt;-</span> <span class="fu">sample</span>(F_values_P7, <span class="dv">1</span>)</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>Fst_p7</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.05</code></pre>
 </div>
@@ -902,12 +872,11 @@ Indv_G.45               aa               Aa               AA</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.45</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co">#need to calculate pq hat from pop3</span></span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>p_8 <span class="ot">&lt;-</span> <span class="fl">0.9</span></span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>q_8 <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> p_8</span>
-<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>Pop_8 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="fu">matrix</span>(<span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"AA"</span>, <span class="st">"Aa"</span>, <span class="st">"aa"</span>), <span class="at">size =</span> n_indv <span class="sc">*</span> n_loci, <span class="at">replace =</span> <span class="cn">TRUE</span>,<span class="at">prob =</span> <span class="fu">c</span>(p_8<span class="sc">^</span><span class="dv">2</span>, <span class="dv">2</span> <span class="sc">*</span> p_8 <span class="sc">*</span> q_8, q_8<span class="sc">^</span><span class="dv">2</span>)),<span class="at">nrow =</span> n_indv,<span class="at">ncol =</span> n_loci)) </span>
-<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(Pop_8) <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"Indv_H."</span>, <span class="dv">1</span><span class="sc">:</span>n_indv) </span>
-<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(Pop_8) <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"Genotype_Locus"</span>, <span class="dv">1</span><span class="sc">:</span>n_loci)   </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>p_8 <span class="ot">&lt;-</span> <span class="fl">0.9</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>q_8 <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> p_8</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>Pop_8 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="fu">matrix</span>(<span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"AA"</span>, <span class="st">"Aa"</span>, <span class="st">"aa"</span>), <span class="at">size =</span> n_indv <span class="sc">*</span> n_loci, <span class="at">replace =</span> <span class="cn">TRUE</span>,<span class="at">prob =</span> <span class="fu">c</span>(p_8<span class="sc">^</span><span class="dv">2</span>, <span class="dv">2</span> <span class="sc">*</span> p_8 <span class="sc">*</span> q_8, q_8<span class="sc">^</span><span class="dv">2</span>)),<span class="at">nrow =</span> n_indv,<span class="at">ncol =</span> n_loci)) </span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(Pop_8) <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"Indv_H."</span>, <span class="dv">1</span><span class="sc">:</span>n_indv) </span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(Pop_8) <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"Genotype_Locus"</span>, <span class="dv">1</span><span class="sc">:</span>n_loci)   </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <pre><code></code></pre>
 </section>
@@ -919,7 +888,7 @@ Indv_G.45               aa               Aa               AA</code></pre>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="co">#Testing locus 7 at populations 1, 2, 3 </span></span>
 <span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="co">#genetic depression</span></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="co">#Inbreeding depression</span></span>
 <span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>gd_locus7 <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">table</span>(Pop_1<span class="sc">$</span>Genotype_Locus7), <span class="fu">table</span>(Pop_6<span class="sc">$</span>Genotype_Locus7))</span>
 <span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(gd_locus7) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Pop_1"</span>, <span class="st">"Pop_6"</span>)</span>
 <span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a></span>
@@ -1015,7 +984,7 @@ fq_afxP8 0.3333333 0.6666667</code></pre>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Homozygosity &amp; Heterozygosity percentages</span></span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a><span class="co">#Genetic Inbreeding</span></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a><span class="co">#Inbreeding Depression</span></span>
 <span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>HMP1L7 <span class="ot">&lt;-</span> <span class="fu">sum</span>(gd_locus7[<span class="dv">1</span>,<span class="dv">1</span>] <span class="sc">+</span> gd_locus7[<span class="dv">1</span>,<span class="dv">3</span>]) <span class="sc">/</span> <span class="fu">sum</span>(gd_locus7[<span class="dv">1</span>,]) <span class="sc">*</span> <span class="dv">100</span></span>
 <span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>HTP1L7 <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">-</span> HMP1L7</span>
 <span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a></span>
@@ -1104,26 +1073,27 @@ Heterozygosity %   100   100</code></pre>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Expected allele frequencies</span></span>
 <span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a><span class="co">#Population 1</span></span>
-<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>E_P1L7 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">p =</span>  (<span class="dv">2</span> <span class="sc">*</span> p_1 <span class="sc">*</span> q_1) <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> n_indv))</span>
-<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a>E_Q1L7 <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="dv">1</span> <span class="sc">-</span> E_P1L7)</span>
-<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a><span class="co">#Inbreeding Depression</span></span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a><span class="co">#Population 1</span></span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a>E_P1L7 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">p =</span>  (<span class="dv">2</span> <span class="sc">*</span> p_1 <span class="sc">*</span> q_1) <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> n_indv))</span>
+<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a>E_Q1L7 <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="dv">1</span> <span class="sc">-</span> E_P1L7)</span>
 <span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb51-9"><a href="#cb51-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-10"><a href="#cb51-10" aria-hidden="true" tabindex="-1"></a><span class="co">#Population 6</span></span>
-<span id="cb51-11"><a href="#cb51-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-12"><a href="#cb51-12" aria-hidden="true" tabindex="-1"></a>E_P6L7 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">p =</span>  (<span class="dv">2</span> <span class="sc">*</span> p_6 <span class="sc">*</span> q_6) <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> n_indv))</span>
-<span id="cb51-13"><a href="#cb51-13" aria-hidden="true" tabindex="-1"></a>E_Q6L7 <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="dv">1</span> <span class="sc">-</span> E_P1L7)</span>
-<span id="cb51-14"><a href="#cb51-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-10"><a href="#cb51-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-11"><a href="#cb51-11" aria-hidden="true" tabindex="-1"></a><span class="co">#Population 6</span></span>
+<span id="cb51-12"><a href="#cb51-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-13"><a href="#cb51-13" aria-hidden="true" tabindex="-1"></a>E_P6L7 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">p =</span>  (<span class="dv">2</span> <span class="sc">*</span> p_6 <span class="sc">*</span> q_6) <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> n_indv))</span>
+<span id="cb51-14"><a href="#cb51-14" aria-hidden="true" tabindex="-1"></a>E_Q6L7 <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="dv">1</span> <span class="sc">-</span> E_P1L7)</span>
 <span id="cb51-15"><a href="#cb51-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-16"><a href="#cb51-16" aria-hidden="true" tabindex="-1"></a><span class="co">#diff</span></span>
-<span id="cb51-17"><a href="#cb51-17" aria-hidden="true" tabindex="-1"></a>DEP_GD <span class="ot">&lt;-</span> <span class="fu">sum</span>(E_P1L7 <span class="sc">-</span> E_P6L7)</span>
-<span id="cb51-18"><a href="#cb51-18" aria-hidden="true" tabindex="-1"></a>DEQ_GD <span class="ot">&lt;-</span> <span class="fu">sum</span>(E_Q1L7 <span class="sc">-</span> E_Q6L7)</span>
-<span id="cb51-19"><a href="#cb51-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-20"><a href="#cb51-20" aria-hidden="true" tabindex="-1"></a><span class="co">#Comparision</span></span>
-<span id="cb51-21"><a href="#cb51-21" aria-hidden="true" tabindex="-1"></a>GDEAFL7 <span class="ot">&lt;-</span> <span class="fu">cbind</span>(E_P1L7, E_P6L7,DEP_GD, E_Q1L7, E_Q6L7, DEQ_GD)</span>
-<span id="cb51-22"><a href="#cb51-22" aria-hidden="true" tabindex="-1"></a>GDEAFL7</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb51-16"><a href="#cb51-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-17"><a href="#cb51-17" aria-hidden="true" tabindex="-1"></a><span class="co">#diff</span></span>
+<span id="cb51-18"><a href="#cb51-18" aria-hidden="true" tabindex="-1"></a>DEP_GD <span class="ot">&lt;-</span> <span class="fu">sum</span>(E_P1L7 <span class="sc">-</span> E_P6L7)</span>
+<span id="cb51-19"><a href="#cb51-19" aria-hidden="true" tabindex="-1"></a>DEQ_GD <span class="ot">&lt;-</span> <span class="fu">sum</span>(E_Q1L7 <span class="sc">-</span> E_Q6L7)</span>
+<span id="cb51-20"><a href="#cb51-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-21"><a href="#cb51-21" aria-hidden="true" tabindex="-1"></a><span class="co">#Comparision</span></span>
+<span id="cb51-22"><a href="#cb51-22" aria-hidden="true" tabindex="-1"></a>GDEAFL7 <span class="ot">&lt;-</span> <span class="fu">cbind</span>(E_P1L7, E_P6L7,DEP_GD, E_Q1L7, E_Q6L7, DEQ_GD)</span>
+<span id="cb51-23"><a href="#cb51-23" aria-hidden="true" tabindex="-1"></a>GDEAFL7</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       E_P1L7      E_P6L7 DEP_GD    E_Q1L7    E_Q6L7 DEQ_GD
 p 0.005333333 0.005333333      0 0.9946667 0.9946667      0</code></pre>
@@ -1517,18 +1487,17 @@ Pop 8  1.315802</code></pre>
 <h3 class="anchored" data-anchor-id="heterozygosity-vs.-homozygosity">Heterozygosity vs.&nbsp;Homozygosity</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Inbreeding Depression</span></span>
-<span id="cb80-2"><a href="#cb80-2" aria-hidden="true" tabindex="-1"></a><span class="do">##########dont know why labels arent showin up right##############</span></span>
-<span id="cb80-3"><a href="#cb80-3" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>))</span>
-<span id="cb80-4"><a href="#cb80-4" aria-hidden="true" tabindex="-1"></a>ylimtgd <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">115</span>)</span>
-<span id="cb80-5"><a href="#cb80-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb80-6"><a href="#cb80-6" aria-hidden="true" tabindex="-1"></a>T_GD_HTL7.BP <span class="ot">&lt;-</span> T_GD_HTL7</span>
-<span id="cb80-7"><a href="#cb80-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb80-8"><a href="#cb80-8" aria-hidden="true" tabindex="-1"></a>SPHHL7 <span class="ot">&lt;-</span> <span class="fu">barplot</span>(T_GD_HTL7.BP, <span class="at">col=</span><span class="fu">colors</span>()[<span class="fu">c</span>(<span class="dv">36</span>,<span class="dv">12</span>)], <span class="at">border =</span> <span class="st">"white"</span>, <span class="at">font.axis =</span> <span class="dv">1</span>, <span class="at">ylab =</span> <span class="st">"Percent"</span>, <span class="at">xlab =</span> <span class="st">"Populations"</span>, <span class="at">main =</span> <span class="st">"Diversity in Inbreeding Populations"</span>, <span class="at">font.lab =</span> <span class="dv">1</span>, <span class="at">ylim =</span> ylimtgd) </span>
-<span id="cb80-9"><a href="#cb80-9" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(<span class="at">x =</span> T_GD_HTL7, <span class="at">y =</span> T_GD_HTL7, <span class="at">labels =</span> T_GD_HTL7, <span class="at">adj =</span> <span class="fu">c</span>(.<span class="dv">5</span>, <span class="sc">-</span><span class="fl">0.5</span>), <span class="at">cex =</span> .<span class="dv">8</span>, <span class="at">col =</span> <span class="st">"black"</span>)</span>
+<span id="cb80-2"><a href="#cb80-2" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>))</span>
+<span id="cb80-3"><a href="#cb80-3" aria-hidden="true" tabindex="-1"></a>ylimtgd <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">115</span>)</span>
+<span id="cb80-4"><a href="#cb80-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb80-5"><a href="#cb80-5" aria-hidden="true" tabindex="-1"></a>T_GD_HTL7.BP <span class="ot">&lt;-</span> T_GD_HTL7</span>
+<span id="cb80-6"><a href="#cb80-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb80-7"><a href="#cb80-7" aria-hidden="true" tabindex="-1"></a>SPHHL7 <span class="ot">&lt;-</span> <span class="fu">barplot</span>(T_GD_HTL7.BP, <span class="at">col=</span><span class="fu">colors</span>()[<span class="fu">c</span>(<span class="dv">36</span>,<span class="dv">12</span>)], <span class="at">border =</span> <span class="st">"white"</span>, <span class="at">font.axis =</span> <span class="dv">1</span>, <span class="at">ylab =</span> <span class="st">"Percent"</span>, <span class="at">xlab =</span> <span class="st">"Populations"</span>, <span class="at">main =</span> <span class="st">"Diversity in Inbreeding Populations"</span>, <span class="at">font.lab =</span> <span class="dv">1</span>, <span class="at">ylim =</span> ylimtgd) </span>
+<span id="cb80-8"><a href="#cb80-8" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(<span class="at">x =</span> T_GD_HTL7, <span class="at">y =</span> T_GD_HTL7, <span class="at">labels =</span> T_GD_HTL7, <span class="at">adj =</span> <span class="fu">c</span>(.<span class="dv">5</span>, <span class="sc">-</span><span class="fl">0.5</span>), <span class="at">cex =</span> .<span class="dv">8</span>, <span class="at">col =</span> <span class="st">"black"</span>)</span>
+<span id="cb80-9"><a href="#cb80-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb80-10"><a href="#cb80-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb80-11"><a href="#cb80-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb80-12"><a href="#cb80-12" aria-hidden="true" tabindex="-1"></a><span class="fu">plot.new</span>()</span>
-<span id="cb80-13"><a href="#cb80-13" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"center"</span>, <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"Homozygous"</span>, <span class="st">"Heterozygous"</span>), <span class="at">col =</span> <span class="fu">colors</span>()[<span class="fu">c</span>(<span class="dv">36</span>, <span class="dv">12</span>)], <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">bty =</span> <span class="st">"n"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb80-11"><a href="#cb80-11" aria-hidden="true" tabindex="-1"></a><span class="fu">plot.new</span>()</span>
+<span id="cb80-12"><a href="#cb80-12" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"center"</span>, <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"Homozygous"</span>, <span class="st">"Heterozygous"</span>), <span class="at">col =</span> <span class="fu">colors</span>()[<span class="fu">c</span>(<span class="dv">36</span>, <span class="dv">12</span>)], <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">bty =</span> <span class="st">"n"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -1602,8 +1571,8 @@ Pop 8  1.315802</code></pre>
 </div>
 </div>
 </section>
-<section id="boxplots" class="level3">
-<h3 class="anchored" data-anchor-id="boxplots">Boxplots</h3>
+<section id="box-plots" class="level3">
+<h3 class="anchored" data-anchor-id="box-plots">Box-plots</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">3</span>))</span>
 <span id="cb84-2"><a href="#cb84-2" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(fq_GD, <span class="at">main =</span> <span class="st">"Inbreeding Depression"</span>)</span>
@@ -1705,11 +1674,11 @@ Pop 8  1.315802</code></pre>
 <h1>Analysis</h1>
 <section id="general-population-simulation-notes" class="level3">
 <h3 class="anchored" data-anchor-id="general-population-simulation-notes">General population simulation notes</h3>
-<p>In order to detect changes in a population to an accurate degree, with a p-value of 0.05, the sample number needs to be about 400. I used this information to amend the original amount of individuals sampled per population. The changes in allele frequencies between n_indv at 45, 400 and 2500 are discussed briefly in the analysis section. For this, I didn’t generate different variables based on different numbers of individuals because these were not generated by a function, so a lot of manual duplication would be required. Instead, I changed the variable at the beginning of the code and ran it 3 separate times, and compiled that information for use for the analysis portion.&nbsp;</p>
+<p>In order to detect changes in a population to an accurate degree, with a p-value of 0.05, the sample number needs to be about 400. I used this information to amend the original amount of individuals sampled per population. The changes in allele frequencies between n_indv at set a: 45, set b: 450 and set c: 2500 are discussed briefly in the analysis section. For this, I didn’t generate different variables based on different numbers of individuals because these were not generated by a function, so a lot of manual duplication would be required. Instead, I changed the variable at the beginning of the code and ran it 3 separate times, and compiled that information for use for the analysis portion.&nbsp;</p>
 <ul>
 <li><p><strong>Population 6</strong>: Mirrors population 1 but shows consequences of inbreeding. The inbreeding coefficient (F) is, “the probability that an individual has twoo alleles at a locus that are identical by descent, ranging from 0 (not-inbred) to 1 (completely inbred). Since it reflects the degree of inbreeding in a population, it influences the frequency of homo and heterozygotes.&nbsp;</p>
 <ul>
-<li><p>F-values: FST is the measure of genetic differentiation over sub-populations. FIS &amp; FIT are measures of the deviation from HWP within subpopulations and the total population, respectively.&nbsp;</p></li>
+<li><p>F-values: FST is the measure of genetic differentiation over sub-populations. FIS &amp; FIT are measures of the deviation from HWP within sub-populations and the total population, respectively.&nbsp;</p></li>
 <li><p>Negative-assortative mating results in a negative FIS value, which increases heterozygosity. The inverse is true, wherein positive-assortative mating results in a positive FIS value and an increase in homozygosity.&nbsp;</p></li>
 <li><p>Offspring of self-fertilization has an F-value of 0.5, Offspring of full-siblings or parent-offspring have an F-value of 0.25, offspring of half-siblings have aF-value of 0.125, and first cousins have a value of 0.0625.</p></li>
 <li><p>Genetic drift or the inbreeding effect of small populations shows that all individuals of a small population eventually become related over time, which increases the populations’ average FST, resulting in a gradual loss of heterozygosity.&nbsp;</p>
@@ -1728,8 +1697,8 @@ Pop 8  1.315802</code></pre>
 <li><p>Heterozygotes are affected/determined by 2(pq)(1-FST). The p &amp; q values here are based on observed, vs expected.&nbsp;</p>
 <ul>
 <li><p>Values of 0.00 - 0.05 show little to no drift, so there is high gene flow within the population.</p></li>
-<li><p>Values of 0.05-0.15 show moderate, ongoing drift in partially isolated subpopulations with limited gene flow.</p></li>
-<li><p>Values of 0.15 - 0.25 show strong genetic drift and prolonged isolation. In this case, sub-populations have noticably diverged in allele frequencies.</p></li>
+<li><p>Values of 0.05-0.15 show moderate, ongoing drift in partially isolated sub-populations with limited gene flow.</p></li>
+<li><p>Values of 0.15 - 0.25 show strong genetic drift and prolonged isolation. In this case, sub-populations have noticeably diverged in allele frequencies.</p></li>
 <li><p>Values greater than 0.25 show severe-drift, or near complete isolation. In this case, sub-populations are approaching fixation for different alleles.</p></li>
 <li><p>A value of 1 indicates complete fixation, and a value of 0.5 indicates strong genetic diversification and low gene flow.&nbsp;</p></li>
 <li><p>The sample range for f-values are set to reflect possible variations from, 0.05-0.15 by increments of 0.5. The sampled F-value was 0.25.</p></li>
@@ -1753,9 +1722,14 @@ Pop 8  1.315802</code></pre>
 <section id="analysis-1" class="level1">
 <h1><strong>Analysis</strong></h1>
 <p><u>Note:</u></p>
-<p>Rather than viewing the results through a generational lens, in which mirrored populations are the off-spring of the original populations, viewing them as separate populations would provide more leeway for theoretical extrapolation. This is because any deviation&nbsp;from HWE noted within a single generation is too small a sample set to accurately describe any wholesale, longterm mechanisms taking place in a po[ulation.&nbsp;</p>
+<p>Rather than viewing the results through a generational lens, in which mirrored populations are the off-spring of the original populations, viewing them as separate populations would provide more leeway for theoretical extrapolation. This is because any deviation&nbsp;from HWE noted within a single generation is too small a sample set to accurately describe any wholesale, longterm mechanisms taking place in a population.&nbsp;</p>
 <section id="inbreeding" class="level2">
 <h2 class="anchored" data-anchor-id="inbreeding"><strong>Inbreeding</strong></h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/Inbreeding.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
 <section id="intro-mechanisms" class="level4">
 <h4 class="anchored" data-anchor-id="intro-mechanisms">Intro &amp; Mechanisms</h4>
 <p>As mentioned previously, inbreeding within populations can occur to certain degrees. This is theoretically separate from positive and negative assortative mating, which I originally conflated with this concept. Although, positive assortative mating is similar in that it results in an increase in homozygosity. Inbreeding impacts the entire genome whereas assortative mating impacts genes correlated with the favorable traits between mating pairs. With this in mind, I expected to see an increase in homozygosity in Population 6 in comparison to Population 1. In terms of what biological mechanisms could cause the initial difference in expected genotype frequencies for each population, there are many possibilities.&nbsp;</p>
@@ -1834,11 +1808,15 @@ Pop 8  1.315802</code></pre>
 </section>
 <section id="genetic-drift" class="level2">
 <h2 class="anchored" data-anchor-id="genetic-drift"><strong>Genetic Drift</strong></h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/Genetic Drift.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
 <section id="intro-mechanisms-1" class="level4">
 <h4 class="anchored" data-anchor-id="intro-mechanisms-1">Intro &amp; Mechanisms</h4>
-<pre><code>Genetic drift is like the mysterious stranger in the corner that happens to infiltrate a small group’s celebration. Present in most concepts previously discussed, it is the mechanism that describes the decay of heterozygosity in a population; inherently reducing genetic diversity within it. According to Hedrick, it has a time scale of 2N generations, so it is not a concept that can be accurately cited as the sole mechanism of change when viewing the changes in allele frequencies after one, or even 5 generations.&nbsp;
-
-The changes in Population 7 as compared to population 2 are based on a randomly sampled F-value of 0.05, which correlates to a population experiencing little to no drift, and where there is actually a high degree of gene flow within the population. Populations with high gene flow see increases in heterozygosity. Gene flow is the, “...transfer of genetic material between populations through migration of individuals or seeds…”(pg. 365 ) which, in turn,&nbsp; increases heterozygosity within these populations and reduces the differences between compared populations. Smaller rates of gene flow can lead to a slower increase in heterozygosity but still encourages the sexual function of a population (more fecund populations with higher rates of reproductive fitness). Smaller populations can see higher rates of genetic drift. Gene flow also helps&nbsp;</code></pre>
+<p>Genetic drift is like the mysterious stranger in the corner that happens to infiltrate a small group’s celebration. Present in most concepts previously discussed, it is the mechanism that describes the decay of heterozygosity in a population; inherently reducing genetic diversity within it. According to Hedrick, it has a time scale of 2N generations, so it is not a concept that can be accurately cited as the sole mechanism of change when viewing the changes in allele frequencies after one, or even 5 generations.&nbsp;</p>
+<p>The changes in Population 7 as compared to population 2 are based on a randomly sampled F-value of 0.05, which correlates to a population experiencing little to no drift, and where there is actually a high degree of gene flow within the population. Populations with high gene flow see increases in heterozygosity. Gene flow is the, “…transfer of genetic material between populations through migration of individuals or seeds…”(pg. 365 ) which, in turn,&nbsp; increases heterozygosity within these populations and reduces the differences between compared populations. Smaller rates of gene flow can lead to a slower increase in heterozygosity but still encourages the sexual function of a population (more fecund populations with higher rates of reproductive fitness). Smaller populations can see higher rates of genetic drift.</p>
 </section>
 <section id="stats-data-1" class="level4">
 <h4 class="anchored" data-anchor-id="stats-data-1">Stats &amp; Data:</h4>
@@ -1912,6 +1890,11 @@ The changes in Population 7 as compared to population 2 are based on a randomly 
 </section>
 <section id="allele-fixation" class="level3">
 <h3 class="anchored" data-anchor-id="allele-fixation"><strong>Allele Fixation</strong></h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/Allele Fixation.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
 <section id="intro-mechanisms-2" class="level4">
 <h4 class="anchored" data-anchor-id="intro-mechanisms-2">Intro &amp; Mechanisms</h4>
 <p>This was the most satisfying of the bunch. When choosing the populations to mirror(using the sample function in R) the last population chosen to mirror fixation already had defined allele frequencies which aligned with fixation. So, this segment wound up being a comparison of the degree of fixation within two populations that are rather close to complete fixation.&nbsp;</p>
@@ -1920,73 +1903,93 @@ The changes in Population 7 as compared to population 2 are based on a randomly 
 <section id="stats-data-2" class="level4">
 <h4 class="anchored" data-anchor-id="stats-data-2">Stats &amp; Data:</h4>
 <table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Allele Fixation: Populations 3 &amp; 8</th>
+</tr>
+</thead>
 <tbody>
 <tr class="odd">
-<td>Allele Fixation: Populations 3 &amp; 8</td>
+<td></td>
 </tr>
 <tr class="even">
 <td></td>
 </tr>
 <tr class="odd">
-<td></td>
-</tr>
-<tr class="even">
 <td>Genotype Counts</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Population 3</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Population 8</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Allele Frequency</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Population 3</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Population 8</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Expected Heterozygosity</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Population 3</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Population 8</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Observed Heterozygosity</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Population 3</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Population 8</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>FIS</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Population 3</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Population 8</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>χ^2</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Population 3</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Population 8</td>
 </tr>
 </tbody>
 </table>
 </section>
+</section>
+<section id="overall-differences-between-allele-frequencies-for-all-6-populations-3-sample-sizes" class="level3">
+<h3 class="anchored" data-anchor-id="overall-differences-between-allele-frequencies-for-all-6-populations-3-sample-sizes">Overall Differences between Allele Frequencies for all 6 Populations &amp; 3 Sample Sizes</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/Screenshot_10-12-2026_191352_.jpeg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/Screenshot_10-12-2026_19149_.jpeg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/Screenshot_10-12-2026_191429_-01.jpeg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
 </section>
 </section>
 </section>
@@ -1996,6 +1999,10 @@ The changes in Population 7 as compared to population 2 are based on a randomly 
 <li>Working File for Notes &amp; Analyses
 <ol type="1">
 <li><a href="https://docs.google.com/document/d/1SYM1oIuiGswB_QqCMJOcM-f_ijbRnZrz_kMwcWsPUrA/edit?usp=sharing" class="uri">https://docs.google.com/document/d/1SYM1oIuiGswB_QqCMJOcM-f_ijbRnZrz_kMwcWsPUrA/edit?usp=sharing</a></li>
+</ol></li>
+<li>For quick graphs
+<ol type="1">
+<li><a href="https://docs.google.com/spreadsheets/d/1FDrZQDYHxIrkDYsoiHy0NFl_j1V7wITZqopg-Jfcj-E/edit?usp=sharing" class="uri">https://docs.google.com/spreadsheets/d/1FDrZQDYHxIrkDYsoiHy0NFl_j1V7wITZqopg-Jfcj-E/edit?usp=sharing</a></li>
 </ol></li>
 <li>Concepts &amp; Such
 <ol type="1">
