@@ -305,7 +305,6 @@ Another way in which homozygosity would be a mechanism by which to determine cha
 
 There is expected and observed homozygosity, which, in terms of this exercise, were based on the allele frequencies defined for the simulation of each population and based on the genotype counts of the simulated population, respectively. The mechanisms mentioned earlier count as reasons why heterozygosity and homozygosity may vary between expected and observed values. One such factor could be the result of habitat fragmentation or population decimation by novel diseases or parasites, or increased competition from invasive species. 
 
-	
 # References
 
 1.  Concepts & Such
