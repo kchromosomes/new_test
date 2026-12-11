@@ -712,9 +712,6 @@ par(mfrow = c(1,3))
 boxplot(fq_GD, main = "Inbreeding Depression")
 boxplot(fq_GDF, main = "Genetic Drift at n=45")
 boxplot(fq_AFX, main = "Allele Fixation")
-#These essentially just show that populations one and 6 have the most variation. 
-#How do things (F) change with using obsv instead of expected?
-
 ```
 
 ### Statistical Analysis
