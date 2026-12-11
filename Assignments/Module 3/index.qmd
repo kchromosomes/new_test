@@ -918,6 +918,6 @@ Allele fixation is the biological process wherein an allele is essentially lost 
 2.  For quick graphs
     1.  <https://docs.google.com/spreadsheets/d/1FDrZQDYHxIrkDYsoiHy0NFl_j1V7wITZqopg-Jfcj-E/edit?usp=sharing>
 3.  Model building
-    1.  
+    1.   (will do later)
 4.  Concepts & Such
     1.  Hedrick, P. (2011). *Genetics of populations*. Jones & Bartlett Learning.
